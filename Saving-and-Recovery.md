@@ -1,6 +1,6 @@
 # 💾 Saving and Recovery
 
-This is probably the part of PrimeLock that will cause the most headaches. Encrypting some bytes is easy compared with making sure a user doesn't lose their files when the app crashes.
+Encrypting some bytes is easy compared with making sure a user doesn't lose their files when the app crashes.
 
 > [!NOTE]
 > **This page is a plan**, not a claim that these safeguards have already been implemented or tested.
@@ -10,19 +10,27 @@ This is probably the part of PrimeLock that will cause the most headaches. Encry
 While a vault is open, PrimeLock should keep the **SQLCipher-encrypted database** in a private temporary working directory. The `.vault` archive represents the last successful save.
 
 ```mermaid
-flowchart TD
-    A[Open .vault] --> B[Read manifest and unlock keys]
-    B --> C[Encrypted working database]
-    C --> D[User makes changes]
-    D --> E{Save?}
-    E -->|No| D
-    E -->|Yes| F[Commit and obtain a consistent database snapshot]
-    F --> G[Build a new ZIP archive]
-    G --> H[Validate new archive]
-    H --> I[Atomically replace the previous .vault]
-    I --> J{Exit?}
-    J -->|No| D
-    J -->|Yes| K[Close database and clean up]
+---
+config:
+  look: handDrawn
+  theme: dark
+  fontFamily: '''Source Code Pro Variable'', monospace'
+  themeVariables:
+    fontFamily: '''Source Code Pro Variable'', monospace'
+---
+flowchart TB
+    A["Open .vault"] --> B["Read manifest and unlock keys"]
+    B --> C["Encrypted working database"]
+    C --> D["User makes changes"]
+    D --> E{"Save?"}
+    E -- No --> D
+    E -- Yes --> F["Commit and obtain a consistent database snapshot"]
+    F --> G["Build a new ZIP archive"]
+    G --> H["Validate new archive"]
+    H --> I["Atomically replace the previous .vault"]
+    I --> J{"Exit?"}
+    J -- No --> D
+    J -- Yes --> K["Close database and clean up"]
 ```
 
 ## When the user clicks Save
